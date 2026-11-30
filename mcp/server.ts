@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-import { GET as searchRoute } from "../app/api/search/route";
+import { GET as searchRoute } from "../app/api/search/route.ts";
 import {
   canonicalWorkUrl,
   decodeStableWorkId,

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 import { handleMcpRequest } from "../mcp/http";
 import type { SearchDependencies } from "../mcp/server";
@@ -458,4 +461,16 @@ test("standalone streams and unsupported methods finish without a response body"
     assert.equal(response.headers.get("allow"), "POST, OPTIONS");
     assert.equal(response.body, null);
   }
+});
+
+test("a local client can start LibreLeaf and discover all four tools over stdio", async (t) => {
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: ["--experimental-strip-types", fileURLToPath(new URL("../mcp/stdio.ts", import.meta.url))],
+  });
+  const client = new Client({ name: "stdio-test", version: "1" });
+  t.after(() => client.close());
+  await client.connect(transport);
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map(tool => tool.name), ["search", "fetch", "search_books", "resolve_access"]);
 });

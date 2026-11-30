@@ -474,7 +474,7 @@ export const guides: Guide[] = [
       {
         heading: "Connect and test",
         steps: [
-          "In an MCP-capable client, add a remote Streamable HTTP server using the LibreLeaf /mcp URL. Client settings and workspace permissions vary, so use the current instructions for that client.",
+          "For local use, clone the LibreLeaf repository, run npm ci, and add a stdio server to your MCP client. Use node as the command and pass --experimental-strip-types followed by the absolute path to mcp/stdio.ts. Each query runs on your computer.",
           "List the available tools before calling one. This confirms that the endpoint and client agree on the live schemas.",
           "Try resolve_access with title Pride and Prejudice, author Jane Austen, and region GB. Review the selected match, why it ranked, and the applicability note on each offer.",
           "Use fetch with the returned stable LibreLeaf work ID when you need to refresh that canonical work rather than repeating an ambiguous text search.",

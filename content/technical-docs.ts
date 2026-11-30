@@ -92,12 +92,20 @@ if (page.nextCursor) {
   {
     slug: "mcp",
     title: "MCP server reference",
-    description: "Connect AI clients to LibreLeaf's public read-only Streamable HTTP tools for cited work search and source-labelled access resolution.",
+    description: "Run LibreLeaf locally to search for books and resolve lawful access routes from an MCP client.",
     category: "AI clients",
     updated: "2026-08-17",
     sections: [
       {
-        heading: "Endpoint and transport",
+        heading: "Run on your computer",
+        paragraphs: [
+          "Clone the LibreLeaf GitHub repository and run npm ci in the checkout. Use Node.js 22.13 or later. In a client that supports local MCP servers, choose stdio and configure the command below with the absolute path to your checkout.",
+          "The client launches LibreLeaf and the process queries catalogues directly from your machine.",
+        ],
+        code: "node --experimental-strip-types /absolute/path/to/libreleaf/mcp/stdio.ts",
+      },
+      {
+        heading: "Streamable HTTP endpoint",
         paragraphs: [
           "The production MCP endpoint is https://libreleaf-books.netlify.app/mcp. It uses the official Model Context Protocol SDK with Streamable HTTP in stateless JSON-response mode. The endpoint is public, HTTPS and read-only; it has no OAuth flow, user account or write tool.",
           "An MCP-capable client should connect to that exact URL and inspect the advertised tools before use. In ChatGPT, remote MCP connections are configured through developer mode where the feature and workspace policy allow it. Public availability of the endpoint does not guarantee that a plugin listing has been reviewed or published.",

@@ -157,8 +157,11 @@ const gutenbergRights: Rights = {
 class SearchRequestError extends Error {}
 
 class UpstreamError extends Error {
-  constructor(readonly kind: "timeout" | "rate-limited" | "transient" | "unavailable" | "deferred") {
+  readonly kind: "timeout" | "rate-limited" | "transient" | "unavailable" | "deferred";
+
+  constructor(kind: UpstreamError["kind"]) {
     super(kind);
+    this.kind = kind;
   }
 }
 

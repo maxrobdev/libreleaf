@@ -5,6 +5,32 @@ MCP clients can query the same catalogues as the web tool.
 
 Main-site reference: [`/docs/mcp`](https://libreleaf-books.netlify.app/docs/mcp/)
 
+## Run locally
+
+With Node.js 22.13 or later and Git installed, run:
+
+```sh
+git clone https://github.com/maxrobdev/libreleaf.git
+cd libreleaf
+npm ci
+```
+
+In an MCP client that supports local commands, select **stdio** and use the
+following configuration. Replace the example path with the absolute path to
+your checkout. The client starts the process and exchanges messages over stdin
+and stdout. Catalogue queries go from your machine directly to the providers.
+
+```json
+{
+  "mcpServers": {
+    "libreleaf": {
+      "command": "node",
+      "args": ["--experimental-strip-types", "/absolute/path/to/libreleaf/mcp/stdio.ts"]
+    }
+  }
+}
+```
+
 ## Tool contract
 
 `search(query)` and `fetch(id)` implement OpenAI's read-only compatibility
