@@ -27,7 +27,6 @@ export function Developers() {
           <a href="/docs">Technical docs</a>
           <a href="/openapi.json">OpenAPI JSON</a>
           <a href="/docs/api">API reference</a>
-          <a href="/mcp">MCP endpoint</a>
           <a href="/docs/mcp">MCP reference</a>
         </div>
       </header>
@@ -81,7 +80,7 @@ export function Developers() {
           <h2 id="mcp-title">Use the same resolver from an AI client.</h2>
         </div>
         <div>
-          <code>https://libreleaf-books.netlify.app/mcp</code>
+          <p>Run the tools on your computer or host a server for your clients.</p>
           <a href="/docs/mcp">Protocol and tools →</a>
         </div>
       </section>

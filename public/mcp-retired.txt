@@ -1,0 +1,1 @@
+LibreLeaf MCP is available to run locally or on your own host. Setup: https://github.com/maxrobdev/libreleaf/blob/main/docs/MCP.md

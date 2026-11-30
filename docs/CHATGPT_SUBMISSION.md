@@ -12,8 +12,8 @@ MCP-backed plugin. It is not a substitute for the OpenAI Platform submission.
 - **Support:** https://libreleaf-books.netlify.app/about
 - **Privacy:** https://libreleaf-books.netlify.app/privacy
 - **Terms:** https://libreleaf-books.netlify.app/terms
-- **MCP server:** https://libreleaf-books.netlify.app/mcp
-- **Authentication:** None; the server is public and read-only.
+- **MCP server:** Use the submitting operator’s own HTTPS endpoint.
+- **Authentication:** Document the submitting operator’s authentication configuration.
 - **Data handling:** Search terms are sent to Project Gutenberg, Open Library, Wikisource, DOAB, the Library of Congress and LibriVox. LibreLeaf does not create user accounts or profiles.
 
 ## Starter prompts

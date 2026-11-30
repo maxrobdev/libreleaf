@@ -10,7 +10,7 @@ Licence: MIT for the software; linked books and third-party metadata retain thei
 
 - [Documentation hub](https://libreleaf-books.netlify.app/docs/): Human-readable technical reference.
 - [Resolver API](https://libreleaf-books.netlify.app/docs/api/): Versioned endpoints, paging, fields, errors and caching.
-- [MCP server](https://libreleaf-books.netlify.app/docs/mcp/): Public Streamable HTTP endpoint, tools and client guidance.
+- [MCP server](https://libreleaf-books.netlify.app/docs/mcp/): Local stdio and self-hosted HTTP setup and tool reference.
 - [Resolver architecture](https://libreleaf-books.netlify.app/docs/resolver/): Canonical identity, clustering and explainable ranking.
 - [Sources and rights](https://libreleaf-books.netlify.app/docs/source-rights/): Official sources, access labels and jurisdiction model.
 - [Open resolver index](https://libreleaf-books.netlify.app/docs/resolver-index/): Self-hosted SQLite/FTS5 index and production status.
@@ -21,7 +21,7 @@ Licence: MIT for the software; linked books and third-party metadata retain thei
 ## Machine interfaces
 
 - [OpenAPI 3.1](https://libreleaf-books.netlify.app/openapi.json): Public HTTP API contract.
-- [MCP endpoint](https://libreleaf-books.netlify.app/mcp): Public read-only Streamable HTTP server.
+- [MCP setup](https://github.com/maxrobdev/libreleaf/blob/main/docs/MCP.md): Run locally or use your own host.
 - [Full plain-text reference](https://libreleaf-books.netlify.app/llms-full.txt): Bounded consolidated project and contract summary.
 - [Sitemap](https://libreleaf-books.netlify.app/sitemap.xml): Indexable public pages.
 

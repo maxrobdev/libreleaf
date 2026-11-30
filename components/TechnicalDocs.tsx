@@ -46,7 +46,7 @@ export function TechnicalDocsHub() {
             <a href="/openapi.json">OpenAPI 3.1</a>
             <a href="/llms.txt">llms.txt</a>
             <a href="/llms-full.txt">Full text</a>
-            <a href="/mcp">MCP endpoint</a>
+            <a href="/docs/mcp/">MCP setup</a>
           </div>
         </aside>
       </div>

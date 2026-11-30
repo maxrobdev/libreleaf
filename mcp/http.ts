@@ -1,6 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 
-import { createLibreLeafMcpServer, type SearchDependencies } from "./server";
+import { createLibreLeafMcpServer, type SearchDependencies } from "./server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

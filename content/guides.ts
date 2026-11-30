@@ -467,7 +467,7 @@ export const guides: Guide[] = [
       {
         heading: "What the endpoint provides",
         paragraphs: [
-          "LibreLeaf exposes a remote, read-only Model Context Protocol endpoint at https://libreleaf-books.netlify.app/mcp. MCP is an open protocol for giving compatible AI clients structured tools and data sources. The client, not the book site, decides how tool results are presented in a conversation.",
+          "LibreLeaf provides a read-only Model Context Protocol server you can run locally or host yourself. MCP is an open protocol for giving compatible AI clients structured tools and data sources. The client, not the book site, decides how tool results are presented in a conversation.",
           "The standard search and fetch tools return citation-ready work records. search_books supports focused catalogue queries, while resolve_access selects a canonical best match and returns every source-labelled offer with a ranking explanation. Results retain work IDs, source records, access type, and jurisdiction notes.",
         ],
       },

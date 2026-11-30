@@ -4,7 +4,7 @@ import { SiteNav } from "../components/SiteNav";
 
 export const metadata: Metadata = {
   title: "Developers",
-  description: "LibreLeaf's open, read-only resolver API and MCP endpoint for lawful book access routes, canonical works and source provenance.",
+  description: "LibreLeaf's open, read-only resolver API and self-hosted MCP tools for lawful book access routes, canonical works and source provenance.",
   alternates: { canonical: "/developers" },
 };
 

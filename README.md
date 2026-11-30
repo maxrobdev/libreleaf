@@ -12,7 +12,7 @@ LibreLeaf resolves one work across [Project Gutenberg](https://www.gutenberg.org
 I built LibreLeaf because public-domain knowledge should be easy for people to find and use. I do not sell the app, hide downloads behind misleading buttons, or mix lawful catalogues with piracy sources. Every result names its source and every action says what will happen.
 
 For MCP clients, [run LibreLeaf locally over stdio](docs/MCP.md#run-locally).
-All four tools query the book catalogues from your own machine.
+You can also [host it on your own server](docs/MCP.md#host-it-yourself). All four tools query the book catalogues from the machine running MCP.
 
 ## What LibreLeaf does
 

@@ -1,7 +1,6 @@
 # LibreLeaf MCP server
 
-LibreLeaf exposes a public, read-only MCP endpoint so ChatGPT, Codex, and other
-MCP clients can query the same catalogues as the web tool.
+Run the read-only MCP server on your computer or on infrastructure you manage. The process queries the book catalogues directly.
 
 Main-site reference: [`/docs/mcp`](https://libreleaf-books.netlify.app/docs/mcp/)
 
@@ -71,32 +70,24 @@ particular, Project Gutenberg and LibriVox public-domain assessments are US-spec
 an offer supplies separate applicable rights metadata.
 
 The server has no authentication, user accounts, writes, or custom UI. It does
-not request personal data; normal hosting request logs are covered by the public
-privacy notice. All four tools are annotated:
+not request personal data; each host controls its request logs. All four tools are annotated:
 
 - `readOnlyHint: true`
 - `destructiveHint: false`
 - `openWorldHint: true`
 
-## Endpoint
+## Host it yourself
 
-Netlify maps the stable production endpoint
-`https://libreleaf-books.netlify.app/mcp` to `netlify/functions/mcp.ts`. The
-handler uses the official `@modelcontextprotocol/sdk` Web Standard Streamable
-HTTP transport in stateless JSON-response mode. Clients send MCP messages by POST.
-OPTIONS handles browser preflight. A GET for a standalone event stream receives
-an empty 405 response because this server has no asynchronous notifications.
-The Netlify function caps its wait for a catalogue response at 10 seconds.
-Its edge rate rule allows 30 requests per minute per client IP and domain.
-Clients receiving 429 should back off before retrying.
+On your own server, clone the repository, run `npm ci`, then run `npm run mcp:host`.
+Connect your Streamable HTTP client to `http://127.0.0.1:8787/mcp` on that machine.
+The server uses the same four tools and catalogue adapters as stdio.
 
-For local inspection, start a Netlify-compatible development server and point
-MCP Inspector at `http://localhost:8888/mcp`:
-
-```sh
-npx netlify dev
-npx @modelcontextprotocol/inspector
-```
+For remote clients, run the process behind your own HTTPS reverse proxy.
+Set `MCP_ORIGIN` to the external origin (for example, `https://books.example.org`),
+preserve the original Host header, and proxy only `/mcp` to the loopback listener.
+Set `PORT` to change the local port. Configure access controls and rate limits on
+your proxy before sharing the URL. Catalogue traffic and hosting charges belong
+to the operator. The project website does not provide a shared MCP endpoint.
 
 Run the offline protocol and tool tests with:
 

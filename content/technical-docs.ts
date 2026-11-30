@@ -105,12 +105,12 @@ if (page.nextCursor) {
         code: "node --experimental-strip-types /absolute/path/to/libreleaf/mcp/stdio.ts",
       },
       {
-        heading: "Streamable HTTP endpoint",
+        heading: "Host your own Streamable HTTP endpoint",
         paragraphs: [
-          "The production MCP endpoint is https://libreleaf-books.netlify.app/mcp. It uses the official Model Context Protocol SDK with Streamable HTTP in stateless JSON-response mode. The endpoint is public, HTTPS and read-only; it has no OAuth flow, user account or write tool.",
-          "An MCP-capable client should connect to that exact URL and inspect the advertised tools before use. In ChatGPT, remote MCP connections are configured through developer mode where the feature and workspace policy allow it. Public availability of the endpoint does not guarantee that a plugin listing has been reviewed or published.",
+          "Run the command below in your own checkout. Connect a local HTTP client to http://127.0.0.1:8787/mcp. The process queries the catalogues from your host.",
+          "To serve remote clients, follow the reverse proxy and MCP_ORIGIN instructions in docs/MCP.md on GitHub. A self-hosted endpoint does not guarantee acceptance into a client’s public directory.",
         ],
-        code: "https://libreleaf-books.netlify.app/mcp",
+        code: "npm run mcp:host",
       },
       {
         heading: "Tools",

@@ -15,7 +15,7 @@ LibreLeaf does not proxy book files, remove access controls, or search Anna's Ar
 Web application: https://libreleaf-books.netlify.app/
 Technical documentation: https://libreleaf-books.netlify.app/docs/
 OpenAPI: https://libreleaf-books.netlify.app/openapi.json
-MCP: https://libreleaf-books.netlify.app/mcp
+MCP setup: https://github.com/maxrobdev/libreleaf/blob/main/docs/MCP.md
 GitHub: https://github.com/maxrobdev/libreleaf
 
 ## Resolver sources
@@ -89,9 +89,8 @@ Full schema: https://libreleaf-books.netlify.app/openapi.json
 
 ## MCP server
 
-Endpoint: https://libreleaf-books.netlify.app/mcp
-Transport: Streamable HTTP
-Authentication: none
+Endpoint: supplied by the operator
+Transport: local stdio or self-hosted Streamable HTTP
 Mutation: none
 
 Tools:

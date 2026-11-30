@@ -72,7 +72,7 @@ function technicalArticleShell(document: TechnicalDoc) {
 
 function technicalHubShell() {
   const links = technicalDocs.map((document) => `<li><a href="/docs/${html(document.slug)}/"><strong>${html(document.title)}</strong><span>${html(document.description)}</span></a></li>`).join("");
-  return `<main><header><p>Documentation</p><h1>Technical reference.</h1><p>Resolver API, MCP, provenance, index and self-hosted tools.</p></header><ul>${links}</ul><p><a href="/openapi.json">OpenAPI 3.1</a> · <a href="/llms.txt">llms.txt</a> · <a href="/mcp">MCP endpoint</a></p></main>`;
+  return `<main><header><p>Documentation</p><h1>Technical reference.</h1><p>Resolver API, MCP, provenance, index and self-hosted tools.</p></header><ul>${links}</ul><p><a href="/openapi.json">OpenAPI 3.1</a> · <a href="/llms.txt">llms.txt</a> · <a href="/docs/mcp/">MCP setup</a></p></main>`;
 }
 
 function technicalDocShells(): Plugin {

@@ -17,6 +17,19 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
 
+# Retired MCP routes must resolve before the SPA fallback.
+[[redirects]]
+  from = "/mcp"
+  to = "/mcp-retired.txt"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.netlify/functions/mcp"
+  to = "/mcp-retired.txt"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/api/v1/works/*"
   to = "/.netlify/functions/work?workId=:splat"
