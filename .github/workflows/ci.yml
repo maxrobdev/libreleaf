@@ -8,14 +8,33 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Select checks
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          scope=$(node .github/scripts/check-scope.mjs "$BASE" "$HEAD")
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.changes.outputs.scope != 'docs'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.changes.outputs.scope != 'docs'
+      - run: npm run lint && npm run test:mcp
+        if: steps.changes.outputs.scope == 'mcp'
       - run: npm run check
+        if: steps.changes.outputs.scope == 'full'

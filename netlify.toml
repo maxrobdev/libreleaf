@@ -1,4 +1,6 @@
 [build]
+  # Website releases use a locally built artifact and an explicit CLI upload.
+  ignore = "exit 0"
   command = "npm run build:netlify"
   publish = "dist/netlify"
   functions = "netlify/functions"
@@ -17,15 +19,9 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
 
-# Retired MCP routes must resolve before the SPA fallback.
+# Retire the public MCP path before the SPA fallback.
 [[redirects]]
   from = "/mcp"
-  to = "/mcp-retired.txt"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/.netlify/functions/mcp"
   to = "/mcp-retired.txt"
   status = 404
   force = true

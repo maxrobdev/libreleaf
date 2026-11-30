@@ -39,6 +39,22 @@ npm test
 
 If a check fails for a reason unrelated to your change, explain it clearly in the pull request rather than silently skipping it.
 
+## Pushes, GitHub releases and website deploys
+
+Push to your working branch as often as you need. An open pull request runs one CI check and newer pushes cancel superseded runs. Markdown-only contributions under `docs/` or at the repository root skip the website build. MCP-only changes run lint and the MCP suite. Shared code, dependency and website changes run the full suite. Website documentation rendered from `content/` is part of the website build.
+
+To publish a GitHub release, use **Releases → Draft a new release** and generate notes, or run the command below with a new version and the full SHA of a tested main commit. GitHub creates the tag and notes. Tags and releases have no website build or deployment workflow.
+
+```sh
+gh release create VERSION --target FULL_COMMIT_SHA --generate-notes
+```
+
+The production site uses manual uploads. Keep Git-based deployments, previews and build hooks disconnected. The Netlify ignore rule also skips ordinary Git-triggered builds if someone links a repository later. Build hooks bypass that rule.
+
+For an approved website release, compare its SHA with the published deploy message first. If the site needs an update, run `npm ci` and `npm run build:netlify` locally on a clean checkout of that SHA. Upload the tested artifact once with `netlify deploy --site libreleaf-books --prod --no-build --dir dist/netlify --functions netlify/functions --message "FULL_COMMIT_SHA"`. Confirm the published deploy, homepage and function inventory before retrying a failed command.
+
+MCP runs on the user's machine or their own host. Keep MCP handlers and long-lived streams out of Netlify functions. The production artifact test lists the four website functions. Review changes to that list for request duration and credit impact.
+
 ## Making a good change
 
 - Keep each pull request focused on one problem.
