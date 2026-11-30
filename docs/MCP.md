@@ -57,7 +57,12 @@ privacy notice. All four tools are annotated:
 Netlify maps the stable production endpoint
 `https://libreleaf-books.netlify.app/mcp` to `netlify/functions/mcp.ts`. The
 handler uses the official `@modelcontextprotocol/sdk` Web Standard Streamable
-HTTP transport in stateless JSON-response mode.
+HTTP transport in stateless JSON-response mode. Clients send MCP messages by POST.
+OPTIONS handles browser preflight. A GET for a standalone event stream receives
+an empty 405 response because this server has no asynchronous notifications.
+The Netlify function caps its wait for a catalogue response at 10 seconds.
+Its edge rate rule allows 30 requests per minute per client IP and domain.
+Clients receiving 429 should back off before retrying.
 
 For local inspection, start a Netlify-compatible development server and point
 MCP Inspector at `http://localhost:8888/mcp`:

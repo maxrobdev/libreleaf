@@ -447,3 +447,15 @@ test("answers CORS preflight without creating a session", async () => {
   assert.equal(response.status, 204);
   assert.match(response.headers.get("access-control-allow-methods") ?? "", /POST/);
 });
+
+test("standalone streams and unsupported methods finish without a response body", async () => {
+  for (const method of ["GET", "HEAD", "DELETE", "PUT"]) {
+    const response = await handleMcpRequest(new Request("https://libreleaf.example/mcp", {
+      method,
+      headers: { Accept: "text/event-stream" },
+    }));
+    assert.equal(response.status, 405);
+    assert.equal(response.headers.get("allow"), "POST, OPTIONS");
+    assert.equal(response.body, null);
+  }
+});

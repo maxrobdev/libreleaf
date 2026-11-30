@@ -18,12 +18,6 @@
     X-Frame-Options = "DENY"
 
 [[redirects]]
-  from = "/mcp"
-  to = "/.netlify/functions/mcp"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/api/v1/works/*"
   to = "/.netlify/functions/work?workId=:splat"
   status = 200

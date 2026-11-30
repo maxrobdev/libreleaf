@@ -4,7 +4,7 @@ import { createLibreLeafMcpServer, type SearchDependencies } from "./server";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers":
     "Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id, Last-Event-ID",
   "Access-Control-Expose-Headers": "MCP-Protocol-Version, MCP-Session-Id",
@@ -28,6 +28,15 @@ export async function handleMcpRequest(
 ): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
+  }
+
+  // This stateless endpoint never sends unsolicited server messages. The SDK's
+  // default GET handler would leave an idle SSE response open until timeout.
+  if (request.method !== "POST") {
+    return withEndpointHeaders(new Response(null, {
+      status: 405,
+      headers: { Allow: corsHeaders["Access-Control-Allow-Methods"] },
+    }));
   }
 
   const transport = new WebStandardStreamableHTTPServerTransport({
