@@ -269,8 +269,16 @@ test("returns fast-source books when one source consumes the first-results budge
     assert.equal(url.hostname, "www.loc.gov");
     return new Promise<Response>((_resolve, reject) => {
       const signal = init?.signal;
-      if (signal?.aborted) reject(signal.reason);
-      signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+      if (signal?.aborted) {
+        reject(signal.reason);
+        return;
+      }
+      // Model an outstanding network request while Node's unreferenced abort timer runs.
+      const pending = setTimeout(() => reject(new Error("missing catalogue abort")), 1000);
+      signal?.addEventListener("abort", () => {
+        clearTimeout(pending);
+        reject(signal.reason);
+      }, { once: true });
     });
   };
 
